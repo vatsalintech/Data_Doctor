@@ -397,7 +397,7 @@ def test_hist_gradient_boosting_handles_missing_numerics():
 
 
 def test_logistic_regression_model_type_key_in_result():
-    """Default model_type key is 'logistic_regression'."""
+    """train_model defaults to logistic_regression when model_type is omitted."""
     df = _demo_table()
     result = train_model(df, "label")
     assert result["model_type"] == "logistic_regression"

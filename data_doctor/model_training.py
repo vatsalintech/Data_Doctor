@@ -947,8 +947,10 @@ def train_model(
     """Split, preprocess, train, and evaluate a classification model.
 
     Supported model_type values:
-    - ``"logistic_regression"``  – sklearn LogisticRegression (default)
     - ``"hist_gradient_boosting"`` – sklearn HistGradientBoostingClassifier
+      (UI default; pass explicitly or use the Streamlit dropdown)
+    - ``"logistic_regression"``  – sklearn LogisticRegression
+      (function default for fast scripts/tests)
 
     Learned preprocessing is fit on training rows only. The input DataFrame
     is never mutated.

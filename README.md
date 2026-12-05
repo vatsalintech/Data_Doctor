@@ -80,13 +80,13 @@ The core idea is to show you **whether each cleaning decision changed held-out m
 ### 2. Two Training Models — Side by Side
 Both models produce the same metric keys so you can compare how each responds to the same cleaning decisions.
 
-| | Logistic Regression | HistGradientBoosting |
+| | HistGradientBoosting (default) | Logistic Regression |
 |:---|:---|:---|
-| **Type** | Linear | Gradient-boosted trees |
-| **Missing values** | Median / mode imputed before training | Handled natively — no imputation needed |
-| **Categoricals** | OneHotEncoded (top 50 categories) | OrdinalEncoded (top 50 categories) |
-| **Feature relevance** | Normalised absolute coefficient weights | Permutation feature importance (mean accuracy drop on held-out samples) |
-| **Best for** | Understanding linear relationships, fast baseline | Non-linear patterns, native missing handling |
+| **Type** | Gradient-boosted trees | Linear |
+| **Missing values** | Handled natively — no imputation needed | Median / mode imputed before training |
+| **Categoricals** | OrdinalEncoded (top 50 categories) | OneHotEncoded (top 50 categories) |
+| **Feature relevance** | Permutation feature importance (mean accuracy drop on held-out samples) | Normalised absolute coefficient weights |
+| **Best for** | Non-linear patterns, native missing handling | Understanding linear relationships, fast baseline |
 
 ### 3. 7 Deterministic Anomaly Detectors
 - **Missing Values**: Quantifies missing rates per column (including common text stand-ins) and suggests median/mode imputation, constant filling, or column pruning.

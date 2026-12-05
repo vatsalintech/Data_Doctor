@@ -94,15 +94,15 @@ def _render_training_controls(
     model_choice = st.selectbox(
         "Model",
         [
-            "Logistic Regression",
             "Hist Gradient Boosting",
+            "Logistic Regression",
         ],
         help=(
-            "**Logistic Regression** – fast linear model, good baseline. "
-            "Feature relevance uses normalised coefficient weights.\n\n"
             "**Hist Gradient Boosting** – tree-based model that natively "
             "handles missing values. Feature relevance uses permutation "
-            "importance (mean accuracy drop when a column is shuffled)."
+            "importance (mean accuracy drop when a column is shuffled).\n\n"
+            "**Logistic Regression** – fast linear model, good baseline. "
+            "Feature relevance uses normalised coefficient weights."
         ),
     )
     model_type = (
@@ -243,7 +243,7 @@ def _train(
     class_weight: str | None,
     sampling: str | None,
     positive_class: str | None = None,
-    model_type: str = "logistic_regression",
+    model_type: str = "hist_gradient_boosting",  # matches UI dropdown default
     cv_folds: int | None = None,
 ) -> None:
     try:
